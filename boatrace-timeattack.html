@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="BOAT RACE GRAND PRIX タイムアタックモード攻略ガイド。大時計スタートの合わせ方、モンキーターンのコツ、0.01秒を削るライン取りと全国ランキング挑戦のポイントを解説します。" />
+  <title>タイムアタック攻略ガイド｜BOAT RACE GRAND PRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162038;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Zen Kaku Gothic New", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(251, 191, 36, 0.1), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .font-race {
+      font-family: "Barlow Condensed", "Zen Kaku Gothic New", sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 11, 20, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 48px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      color: #041019;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    main section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--amber);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .step-num {
+      font-size: 1.6rem;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .tip-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .tip-list li {
+      margin-bottom: 12px;
+    }
+
+    .tip-list strong {
+      color: var(--cyan);
+    }
+
+    .warn {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(251, 113, 133, 0.1);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      color: #fecdd3;
+      font-size: 0.92rem;
+    }
+
+    .bottom-cta {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-top: 36px;
+    }
+
+    .bottom-cta h2 {
+      justify-content: center;
+    }
+
+    .bottom-cta h2::before {
+      display: none;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-right: 14px;
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">giov<span>games</span></a>
+      <nav class="nav-links" aria-label="ページ内ナビゲーション">
+        <a href="#monkey">モンキーターン</a>
+        <a href="#tips">0.01秒のコツ</a>
+        <a href="#ranking">ランキング</a>
+        <a href="/">ポータルへ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">BOAT RACE GRAND PRIX // TIME ATTACK</div>
+      <h1>タイムアタック攻略ガイド</h1>
+      <p class="lead">
+        一人でコースを走りきり、ベストタイムと全国ランキング上位を狙うモードです。スタートのタイミングとターン処理を整えるだけで、タイムは一気に縮まります。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://boatrace.giovgames.com" target="_blank" rel="noopener noreferrer">
+          タイムアタックに挑戦する
+        </a>
+        <a class="btn btn-secondary" href="/boatraceguide.html">基本ルールを見る</a>
+      </div>
+    </section>
+
+    <section id="monkey">
+      <h2>モンキーターンの基本ステップ</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="step-num font-race">01 / APPROACH</div>
+          <h3>ターン手前でコースを整える</h3>
+          <p>コーナーに突っ込む前から進行方向を整理します。外から膨らみすぎると旋回距離が長くなり、タイムロスにつながります。</p>
+        </article>
+        <article class="card">
+          <div class="step-num font-race">02 / TURN</div>
+          <h3>旋回角度を合わせて抜ける</h3>
+          <p>ターンマーク付近で過度な横ズレを抑えつつ向きを変えます。無理に鋭角へ切り込むより、立ち上がりのラインを優先すると安定します。</p>
+        </article>
+        <article class="card">
+          <div class="step-num font-race">03 / EXIT</div>
+          <h3>直線に向けて加速を乗せる</h3>
+          <p>旋回を終えて艇の向きが直線と揃ったら、余計なステア操作をやめてスムーズに前へ押し出します。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tips">
+      <h2>タイムを縮める3つのポイント</h2>
+      <ul class="tip-list">
+        <li>
+          <strong>スタートのタイミングを攻める：</strong>
+          合図に合わせて素早く走り出せると、序盤からリズムを作れます。早すぎたり遅すぎたりすると初速で差がつくため、感覚を掴んで安定させましょう。
+        </li>
+        <li>
+          <strong>壁や障害物への接触を減らす：</strong>
+          接触による減速は、1回でも数コンマ秒のロスになります。最短距離を狙いつつも、接触しないギリギリの余白を残すのが記録更新の近道です。
+        </li>
+        <li>
+          <strong>連続周回で操作を身体に染み込ませる：</strong>
+          タイムアタックはリトライしやすいのが魅力です。まずは「完走して基準タイムを作る → 苦手な1コーナーだけ改善する」順で詰めるのがおすすめです。
+        </li>
+      </ul>
+      <div class="warn">
+        <strong>注意：</strong> 画面仕様や挙動はアップデートによって調整される場合があります。プレイ時の最新表示に合わせて微調整してください。
+      </div>
+    </section>
+
+    <section id="ranking">
+      <h2>全国ランキングの楽しみ方</h2>
+      <p class="lead" style="margin-bottom: 0;">
+        自己ベストが更新されたら、ランキング上位を目指して再挑戦してみましょう。まずは自分の自己記録をコンマ単位で更新し続けるだけでも、達成感と手応えをしっかり味わえます。
+      </p>
+
+      <div class="bottom-cta">
+        <h2 class="font-race">READY TO RACE?</h2>
+        <p class="lead">ブラウザからすぐにタイムアタックをプレイできます。</p>
+        <a class="btn btn-primary" href="https://boatrace.giovgames.com" target="_blank" rel="noopener noreferrer">
+          BOAT RACE GRAND PRIX を開く
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 giovgames</div>
+      <div>
+        <a href="/">ポータルトップ</a>
+        <a href="/boatraceguide.html">競艇ガイド</a>
+        <a href="/contact.html">お問い合わせ</a>
+        <a href="/privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
