@@ -1,3 +1,2 @@
-# Firebase client configuration. Copy to firebase-config.js and fill in the Firebase Web App config.
-# These identifiers are public client configuration, not service-account credentials.
-firebase-config.js
+# Firebase Web config (public/firebase-config.js) is public client configuration and is committed.
+# Never commit service-account keys.
