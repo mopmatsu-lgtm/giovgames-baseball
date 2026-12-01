@@ -12,6 +12,7 @@ const htmlPages = [
   'contact.html', 'privacy.html', '404.html', 'baseball-roster-planning.html', 'baseball-season-notes.html',
   'boatraceguide.html', 'boatrace-timeattack.html', 'boatrace-race-review.html', 'browser-game-safety.html', 'bbs.html',
   'nyusatsu-guide.html', 'nyusatsu-bidding.html', 'nyusatsu-scoring.html',
+  ...fs.readdirSync(__dirname).filter(file => /^(baseball|boatrace|auction)-article-[a-z-]+\.html$/.test(file)).sort(),
 ];
 
 export default defineConfig(() => ({
