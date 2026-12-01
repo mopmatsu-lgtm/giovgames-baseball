@@ -1,0 +1,9 @@
+/* BBS cards and moderation notice */
+.bbs-posts { display: grid; gap: 14px; }
+.bbs-post { padding: 18px; }
+.bbs-post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.bbs-post-meta .tag { margin: 0; }
+.bbs-post-meta time { margin-left: auto; color: var(--muted); font-size: .78rem; }
+.bbs-post-text { margin: 12px 0 0!important; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.card-note { color: var(--muted); font-size: .82rem; }
+@media(max-width:600px){.bbs-post-meta time{margin-left:0;width:100%}}

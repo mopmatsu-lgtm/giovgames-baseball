@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bbsPosts/{postId} {
+      // Public reading is intentional: this is a public community board.
+      allow read: if true;
+      // Anonymous Firebase Auth is required. Validate exactly the fields the UI writes.
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['nickname', 'game', 'message', 'authorUid', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['nickname', 'game', 'message', 'authorUid', 'createdAt'])
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 1
+        && request.resource.data.nickname.size() <= 24
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.game in ['baseball', 'boatrace', 'general']
+        && request.resource.data.createdAt == request.time;
+      // No client edits/deletions: moderation/deletion must be performed by a trusted admin process.
+      allow update, delete: if false;
+    }
+  }
+}

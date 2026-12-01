@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="giovgames BBS。ベースボールリーグWebやBOAT RACE GRAND PRIXの感想・攻略情報を共有する掲示板です。">
+  <title>プレイヤーBBS｜giovgames</title>
+  <link rel="stylesheet" href="/info.css">
+  <script src="/firebase-config.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528676523249686" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="/">giovgames</a><nav class="site-nav" aria-label="メインナビゲーション"><a href="/#games">ゲーム</a><a href="/#guides">攻略記事</a><a href="/contact.html">お問い合わせ</a></nav></div></header>
+<main class="article-wrap"><nav class="breadcrumbs"><a href="/">ホーム</a> / プレイヤーBBS</nav><article class="article">
+<p class="eyebrow">PLAYER COMMUNITY</p><h1>giovgames プレイヤーBBS</h1>
+<p class="article-lead">掲載ゲームの感想や、ゲーム内で試した工夫を共有する掲示板です。投稿は公開され、他の閲覧者にも表示されます。個人情報・パスワード・認証コードは投稿しないでください。</p>
+<div class="callout"><strong>掲示板の利用ルール</strong><p>他の人への敬意を保ち、個人情報、誹謗中傷、違法・危険な内容、広告・スパムを投稿しないでください。投稿はFirebaseの匿名認証を使用して送信します。公開後は利用者が自分で削除できない設定です。問題のある投稿を見つけた場合は、投稿番号とページURLを添えて<a href="/contact.html">運営へ連絡</a>してください。</p></div>
+<section aria-labelledby="write-title"><h2 id="write-title">投稿する</h2>
+<form id="bbs-form" class="contact-form"><label for="bbs-nickname">表示名（1〜24文字）</label><input id="bbs-nickname" maxlength="24" required autocomplete="nickname" placeholder="例：野球好き">
+<label for="bbs-game">話題のゲーム</label><select id="bbs-game" required><option value="baseball">ベースボールリーグWeb</option><option value="boatrace">BOAT RACE GRAND PRIX</option><option value="general">ゲーム全般</option></select>
+<label for="bbs-message">投稿内容（1〜1000文字）</label><textarea id="bbs-message" maxlength="1000" rows="5" required placeholder="ゲームの感想や、試してみた編成・操作の工夫を書いてください"></textarea>
+<p class="form-note">投稿内容と表示名は公開されます。投稿前に個人情報が含まれていないことをご確認ください。</p>
+<button class="button primary" id="bbs-submit" type="submit">投稿する</button><p class="form-status" id="bbs-status" role="status" aria-live="polite"></p></form></section>
+<section aria-labelledby="posts-title"><div class="section-heading"><div><p class="eyebrow">LATEST POSTS</p><h2 id="posts-title">新着投稿</h2></div><p>新しい投稿から最大50件を表示します。</p></div><div id="bbs-posts" class="bbs-posts" aria-live="polite"><p class="form-status">掲示板を読み込んでいます…</p></div></section>
+<section><h2>投稿について</h2><p>投稿はコミュニティ内での情報交換を目的としています。投稿の内容は運営者の見解を表すものではありません。ゲームの更新により攻略情報が古くなることもあります。最新の仕様はゲーム内表示と各ガイドをご確認ください。</p><p>Firebase設定が完了していない場合、掲示板は利用できません。運営者は投稿前に設定手順とセキュリティルールを確認してください。</p></section>
+</article></main>
+<footer class="site-footer"><div class="footer-inner"><p>© 2026 giovgames</p><nav><a href="/">ポータル</a><a href="/about-game.html">ゲーム紹介</a><a href="/guide.html">野球ガイド</a><a href="/boatraceguide.html">競艇ガイド</a><a href="/contact.html">お問い合わせ</a><a href="/privacy.html">プライバシー</a></nav></div></footer>
+<script type="module">
+const statusEl = document.getElementById('bbs-status');
+const postsEl = document.getElementById('bbs-posts');
+const form = document.getElementById('bbs-form');
+const submitButton = document.getElementById('bbs-submit');
+const gameLabels = {baseball: 'ベースボールリーグWeb', boatrace: 'BOAT RACE GRAND PRIX', general: 'ゲーム全般'};
+const config = window.GIOVGAMES_FIREBASE_CONFIG;
+if (!config || !config.apiKey || !config.projectId || !config.appId) {
+  statusEl.textContent = '掲示板のFirebase設定が未完了です。しばらくしてから再度ご確認ください。';
+  postsEl.innerHTML = '<p class="form-status">掲示板を表示できません。運営者がFirebase設定を確認中です。</p>';
+  submitButton.disabled = true;
+} else {
+  try {
+    const [{initializeApp}, {getAuth, signInAnonymously}, {getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp}] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+    ]);
+    const app = initializeApp(config);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    await signInAnonymously(auth);
+    const postsQuery = query(collection(db, 'bbsPosts'), orderBy('createdAt', 'desc'), limit(50));
+    onSnapshot(postsQuery, snapshot => {
+      if (snapshot.empty) {
+        postsEl.innerHTML = '<p class="form-status">まだ投稿はありません。最初の投稿をお待ちしています。</p>';
+        return;
+      }
+      postsEl.replaceChildren(...snapshot.docs.map(docSnap => {
+        const post = docSnap.data();
+        const card = document.createElement('article');
+        card.className = 'card bbs-post';
+        const heading = document.createElement('div');
+        heading.className = 'bbs-post-meta';
+        const game = document.createElement('span');
+        game.className = 'tag';
+        game.textContent = gameLabels[post.game] || gameLabels.general;
+        const nickname = document.createElement('strong');
+        nickname.textContent = String(post.nickname || 'プレイヤー').slice(0, 24);
+        const date = document.createElement('time');
+        const stamp = post.createdAt?.toDate?.();
+        if (stamp) { date.dateTime = stamp.toISOString(); date.textContent = stamp.toLocaleString('ja-JP'); }
+        heading.append(game, nickname, date);
+        const text = document.createElement('p');
+        text.className = 'bbs-post-text';
+        text.textContent = String(post.message || '').slice(0, 1000);
+        card.append(heading, text);
+        return card;
+      }));
+    }, error => {
+      console.error('BBS subscription failed', error);
+      postsEl.innerHTML = '<p class="form-status">投稿を読み込めません。FirebaseのFirestore設定とセキュリティルールをご確認ください。</p>';
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      statusEl.textContent = '';
+      const nickname = document.getElementById('bbs-nickname').value.trim();
+      const game = document.getElementById('bbs-game').value;
+      const message = document.getElementById('bbs-message').value.trim();
+      if (!nickname || nickname.length > 24 || !message || message.length > 1000) {
+        statusEl.textContent = '表示名と投稿内容の文字数をご確認ください。';
+        return;
+      }
+      if (!auth.currentUser) { statusEl.textContent = '認証できません。ページを再読み込みしてください。'; return; }
+      submitButton.disabled = true;
+      statusEl.textContent = '送信中…';
+      try {
+        await addDoc(collection(db, 'bbsPosts'), {nickname, game, message, authorUid: auth.currentUser.uid, createdAt: serverTimestamp()});
+        form.reset();
+        statusEl.textContent = '投稿しました。';
+      } catch (error) {
+        console.error('BBS post failed', error);
+        statusEl.textContent = '投稿できませんでした。Firebase Authentication、Firestore、セキュリティルールの設定をご確認ください。';
+      } finally { submitButton.disabled = false; }
+    });
+  } catch (error) {
+    console.error('Firebase initialization failed', error);
+    statusEl.textContent = '掲示板を初期化できません。Firebaseの設定と匿名認証が有効かご確認ください。';
+    postsEl.innerHTML = '<p class="form-status">掲示板を利用できません。設定状況をご確認ください。</p>';
+    submitButton.disabled = true;
+  }
+}
+</script></body></html>
