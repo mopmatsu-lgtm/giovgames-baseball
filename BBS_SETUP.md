@@ -7,12 +7,13 @@ The BBS is a standalone static page at `/bbs.html`. It uses Firebase Web SDK mod
 1. In Firebase Console, create/select a project and register a Web app.
 2. Enable **Authentication → Sign-in method → Anonymous**.
 3. Create a Cloud Firestore database.
-4. Copy `firebase-config.example.js` to `firebase-config.js`, then fill in the Web app config from Project settings. Firebase Web config is public by design; do not put service-account keys or other admin credentials in this file.
-5. Deploy `firebase-config.js` at the site root. It is intentionally not committed; add it to the hosting deployment artifact or configure a build secret/environment mechanism that emits the public web config file.
+4. Edit `public/firebase-config.js` and fill in the Web app config from Project settings. Firebase Web config is public by design; do not put service-account keys or other admin credentials in this file.
+5. Commit and deploy. Vite copies `public/firebase-config.js` to the site root as `/firebase-config.js`.
 6. Publish `firestore.rules` in Firebase Console → Firestore → Rules.
-7. Consider enabling Firebase App Check (reCAPTCHA Enterprise or reCAPTCHA v3) before opening the public board to reduce automated abuse. Monitor usage and billing in Firebase Console.
+7. In Authentication → Settings → Authorized domains, add `giovgames.com`.
+8. Consider enabling Firebase App Check (reCAPTCHA Enterprise or reCAPTCHA v3) before opening the public board to reduce automated abuse. Monitor usage and billing in Firebase Console.
 
-The site expects `window.GIOVGAMES_FIREBASE_CONFIG` to be set by `/firebase-config.js`. If the file is absent or not configured, the page displays a setup notice and disables posting; there is no fake local-only success state.
+The site expects `window.GIOVGAMES_FIREBASE_CONFIG` to be set by `/firebase-config.js`. While the values are empty, the page displays a setup notice and disables posting; there is no fake local-only success state.
 
 ## Data and moderation
 
