@@ -20,6 +20,12 @@ export default defineConfig(() => ({
     react(),
     tailwindcss(),
     {
+      name: 'site-favicon',
+      transformIndexHtml() {
+        return [{ tag: 'link', attrs: { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }, injectTo: 'head' }];
+      },
+    },
+    {
       name: 'generate-spa-fallback',
       closeBundle() {
         const distDir = path.resolve(__dirname, 'dist');
