@@ -1,7 +1,9 @@
 // Firebase Web app client configuration. Never put service-account keys here.
 window.GIOVGAMES_FIREBASE_CONFIG = {
-  apiKey: 'AIzaSyAjNcV3Btq1m6zhwTLJdPdT0_B0qwneBJk',
-  authDomain: 'arctic-position-801dl.firebaseapp.com',
-  projectId: 'arctic-position-801dl',
-  appId: '1:419532730406:web:d9bce48f79b4f3b122f6e7',
+  apiKey: 'AIzaSyDEl7bsEICYbagihbwigniifKsTgvc81bc',
+  authDomain: 'giovgamesbbs.firebaseapp.com',
+  projectId: 'giovgamesbbs',
+  storageBucket: 'giovgamesbbs.firebasestorage.app',
+  messagingSenderId: '481437253714',
+  appId: '1:481437253714:web:5106c1fb64645957855f8b',
 };
