@@ -3,6 +3,6 @@
 window.GIOVGAMES_FIREBASE_CONFIG = {
   apiKey: '',
   authDomain: '',
-  projectId: '',
+  projectId: 'arctic-position-801dl',
   appId: '1:419532730406:web:d9bce48f79b4f3b122f6e7',
 };
