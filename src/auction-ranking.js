@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { collection, getFirestore, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore';
 import { topAuctionRankings } from './auction-ranking-data.js';
+import { rankingNewsUnavailable, updateRankingNews } from './ranking-updates.js';
 
 // Firebase Web configuration is public client configuration, shared with the game.
 const app = initializeApp({
@@ -24,6 +25,7 @@ const connectionTimer = setTimeout(() => {
   if (waitingForServer && !container.querySelector('.ranking-list')) {
     container.textContent = 'ランキングに接続できません。接続を確認しています…';
   }
+  if (waitingForServer) rankingNewsUnavailable('auction');
 }, 10000);
 
 onSnapshot(rankingsQuery, { includeMetadataChanges: true }, snapshot => {
@@ -32,7 +34,9 @@ onSnapshot(rankingsQuery, { includeMetadataChanges: true }, snapshot => {
     clearTimeout(connectionTimer);
   }
 
-  const rankings = topAuctionRankings(snapshot.docs.map(doc => doc.data()));
+  const documents = snapshot.docs.map(doc => doc.data());
+  updateRankingNews('auction', documents, snapshot.metadata.fromCache);
+  const rankings = topAuctionRankings(documents);
   container.replaceChildren();
   if (rankings.length) {
     const list = document.createElement('ol');
@@ -65,6 +69,7 @@ onSnapshot(rankingsQuery, { includeMetadataChanges: true }, snapshot => {
   }
 }, error => {
   clearTimeout(connectionTimer);
+  rankingNewsUnavailable('auction');
   console.error('入札ゲームスコアランキングの取得に失敗しました', error);
   const message = document.createElement('p');
   message.textContent = 'ランキングを取得できませんでした。時間をおいて再度お試しください。';

@@ -1,6 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { collection, getFirestore, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
 import { topTimeAttackRecords } from './portal-time-attack-data.js';
+import { rankingNewsUnavailable, updateRankingNews } from './ranking-updates.js';
 
 // Firebase Web configuration is public client configuration, shared with the game.
 const app = initializeApp({
@@ -20,6 +21,7 @@ for (const venue of ['LAKE', 'BAY', 'RIVER']) {
     if (waitingForServer && !container.querySelector('.ranking-list')) {
       container.textContent = 'ランキングに接続できません。接続を確認しています…';
     }
+    if (waitingForServer) rankingNewsUnavailable(venue);
   }, 10000);
 
   onSnapshot(rankingQuery, { includeMetadataChanges: true }, snapshot => {
@@ -27,7 +29,9 @@ for (const venue of ['LAKE', 'BAY', 'RIVER']) {
       waitingForServer = false;
       clearTimeout(connectionTimer);
     }
-    const records = topTimeAttackRecords(snapshot.docs.map(doc => doc.data()));
+    const documents = snapshot.docs.map(doc => doc.data());
+    updateRankingNews(venue, documents, snapshot.metadata.fromCache);
+    const records = topTimeAttackRecords(documents);
     container.replaceChildren();
 
     if (records.length) {
@@ -61,6 +65,7 @@ for (const venue of ['LAKE', 'BAY', 'RIVER']) {
     }
   }, error => {
     clearTimeout(connectionTimer);
+    rankingNewsUnavailable(venue);
     console.error(`タイムアタックランキングの取得に失敗しました (${venue})`, error);
     const message = document.createElement('p');
     message.textContent = 'ランキングを取得できませんでした。時間をおいて再度お試しください。';
