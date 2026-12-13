@@ -27,6 +27,20 @@ export default defineConfig(() => ({
       },
     },
     {
+      name: 'site-admax',
+      transformIndexHtml() {
+        return [{
+          tag: 'script',
+          attrs: {
+            async: true,
+            src: 'https://adm.shinobi.jp/st/auto.js',
+            'data-admax-id': 'c89750fef283ad63cd8999c3a29ad85c',
+          },
+          injectTo: 'head',
+        }];
+      },
+    },
+    {
       name: 'generate-spa-fallback',
       closeBundle() {
         const distDir = path.resolve(__dirname, 'dist');
