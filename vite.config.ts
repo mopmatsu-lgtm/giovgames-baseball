@@ -11,7 +11,7 @@ const htmlPages = [
   'index.html', 'game.html', 'about-game.html', 'guide.html', 'players.html', 'systems.html', 'faq.html',
   'contact.html', 'privacy.html', '404.html', 'baseball-roster-planning.html', 'baseball-season-notes.html',
   'boatraceguide.html', 'boatrace-timeattack.html', 'boatrace-race-review.html', 'browser-game-safety.html', 'bbs.html',
-  'nyusatsu-guide.html', 'nyusatsu-bidding.html', 'nyusatsu-scoring.html',
+  'nyusatsu-guide.html', 'nyusatsu-bidding.html', 'nyusatsu-scoring.html', 'tinanobori-about.html', 'tinanobori-guide.html',
   ...fs.readdirSync(__dirname).filter(file => /^(baseball|boatrace|auction)-article-[a-z-]+\.html$/.test(file)).sort(),
 ];
 
