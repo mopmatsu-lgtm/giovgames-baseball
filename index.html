@@ -7,6 +7,7 @@
   <meta name="description" content="giovgamesは野球、競艇、入札ゲーム、ちな登りと、それぞれの遊び方・攻略記事を掲載するブラウザゲームポータルです。">
   <title>giovgames｜ブラウザゲームと攻略記事</title>
   <link rel="stylesheet" href="/info.css">
+  <script type="module" src="/src/three-second-game.js"></script>
   <script type="module" src="/src/portal-time-attack.js"></script>
   <script type="module" src="/src/auction-ranking.js"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528676523249686" crossorigin="anonymous"></script>
@@ -27,6 +28,20 @@
         <a class="button primary" href="#games">公開中のゲームを見る</a>
       </div>
       <aside class="hero-note"><span class="ball" aria-hidden="true">🎮</span><h2>ゲーム情報とプレイヤー交流</h2><p>タイトルごとの紹介、ルール、遊び方、戦略を掲載。BBSではプレイヤー同士で感想や攻略の工夫を共有できます。</p><a class="text-link" href="/bbs.html">BBSを開く →</a></aside>
+    </section>
+
+    <section class="three-second-game" aria-labelledby="three-second-title">
+      <div>
+        <p class="eyebrow">MINI GAME</p>
+        <h2 id="three-second-title">ちょうど３秒止めるゲーム</h2>
+        <p>スタートして、ちょうど3.00秒でストップしよう！</p>
+      </div>
+      <div class="three-second-controls">
+        <div class="three-second-counter"><span id="three-second-time">0.00</span><span class="three-second-unit">秒</span></div>
+        <button class="button primary three-second-button" id="three-second-button" type="button" disabled>スタート</button>
+        <p class="three-second-status" id="three-second-status" role="status"></p>
+        <noscript><p>このゲームにはJavaScriptが必要です。</p></noscript>
+      </div>
     </section>
 
     <section id="games" aria-labelledby="games-title">
