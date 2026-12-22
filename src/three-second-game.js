@@ -6,13 +6,14 @@ let startedAt = null;
 let frame = 0;
 
 function showResult(seconds) {
-  counter.textContent = seconds.toFixed(2);
-  status.textContent = seconds.toFixed(2) === '3.00' ? 'ぴったり3.00秒！' : `記録：${seconds.toFixed(2)}秒`;
+  const formatted = seconds.toFixed(4);
+  counter.textContent = formatted;
+  status.textContent = formatted === '3.0000' ? 'ぴったり3.0000秒！' : `記録：${formatted}秒`;
 }
 
 try {
   const saved = sessionStorage.getItem(STORAGE_KEY);
-  if (saved !== null && /^\d+\.\d{2}$/.test(saved) && Number.isFinite(Number(saved))) {
+  if (saved !== null && /^\d+\.(?:\d{2}|\d{4})$/.test(saved) && Number.isFinite(Number(saved))) {
     showResult(Number(saved));
   }
 } catch (error) {
@@ -21,7 +22,7 @@ try {
 }
 
 function updateCounter() {
-  counter.textContent = ((performance.now() - startedAt) / 1000).toFixed(2);
+  counter.textContent = ((performance.now() - startedAt) / 1000).toFixed(4);
   frame = requestAnimationFrame(updateCounter);
 }
 
@@ -29,7 +30,7 @@ button.disabled = false;
 button.addEventListener('click', () => {
   if (startedAt === null) {
     startedAt = performance.now();
-    counter.textContent = '0.00';
+    counter.textContent = '0.0000';
     status.textContent = '';
     button.textContent = 'ストップ';
     frame = requestAnimationFrame(updateCounter);
@@ -41,7 +42,7 @@ button.addEventListener('click', () => {
   startedAt = null;
   button.disabled = true;
   try {
-    sessionStorage.setItem(STORAGE_KEY, seconds.toFixed(2));
+    sessionStorage.setItem(STORAGE_KEY, seconds.toFixed(4));
     window.location.reload();
   } catch (error) {
     console.error('3秒ゲームの記録を保存できませんでした。', error);
